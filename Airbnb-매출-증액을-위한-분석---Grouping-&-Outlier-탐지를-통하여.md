@@ -11,10 +11,11 @@
 ## 분석목적
 
  - Airbnb 매출증대는 사용자에게 보다 적합한 집을 추천해줌으로 예약을 유도한 뒤, 이를 통한 수수료를 얻는 모델이다.
- - 따라서 적합하지 못한 집 을 보다 적합한 방향으로 가격 혹은 방 타입등을 변경하여 대여하도록 제시해 줄 수 있으면 이를 통해 매출 증대를 꾀할 수 있다.
- - 단순공유를 넘어 집을 꾸며 대여하려는 주인에게 비슷한 그룹의 판매방식을(침대타입, 개수 등..) 을 제공 해 주어 참여를 장려 할 수 있다.
- - 군집화를 활용하여, 해당 군집에서 Distance가 먼 집단을 운영자에게 리포팅해줌으로, 만약 해당 그룹보다 매출이 높은 Outlier면 해당 그룹에게 Outlier를 모방하도록 노티, 반대면 해당 아웃라이어에게 바꿀수 있게 유도
- - 단순 매출이 많이 나는 방향으로 하게되면, 수정해야 할 대상은 언제나 매출이 낮은순, 따라서 여러가지 필드에 의하여 그룹화된 그룹내부에서 매출 순위를 따져야 하는데, feature가 증가 할 수록 그룹핑하기가 어려움
+ - 따라서 대여가 잘 안되는 부적합한 집을 보다 적합한 방향으로 가격 혹은 방 타입등을 변경하여 대여하도록 제시해 줄 수 있으면 이를 통해 매출 증대를 꾀할 수 있다.
+ - 단순히 매출순으로 부적합을 따지면 수정해야 할 대상은 언제나 매출이 낮은 집이다, 하지만 매출이 높지만 더 높아 질 수 있는 가능성도 존재하기 때문에 단순 매출순으로 문제 해결을 하는것은 부적합
+- 결국 어떠한 유사양식을 공유하는 내부에서 보다 매출을 잘 받는 대상을 모방 한다면 좋은 매출을 올릴 수 있을것으로 예상.
+ - 군집화를 활용하여, 해당 군집에서 Distance가 먼 집단을 운영자에게 리포팅 해 줌으로써, 만약 해당 그룹보다 매출이 높은 Outlier면 해당 그룹에게 Outlier를 모방하도록 노티, 반대면 해당 Outlier에게 바꿀수 있게 유도
+ - 부수적으로 집을 꾸며 새로이 대여하려는 주인에게 비슷한 그룹의 판매방식을(침대타입, 개수 등..) 을 제공 해 주어 참여를 장려 및 도움을 줄 수 있다.
  - k-means 의 경우 categorical feature에 대하여 군집의미가 떨어지므로 stringIndex->one-hot-encoding 사용
 
 
@@ -26,7 +27,7 @@
 ### 데이터
  - Airbnb Listing data , NY [listings.csv](http://data.insideairbnb.com/united-states/ny/new-york-city/2019-09-12/visualisations/listings.csv)
  - Tool : Zeppelin, Spark(scala), 
- - Algorithm : K-means ( 시간부족으로 k-means로  구현하였지만 feature 복잡도가 높아지면 다른 알고리즘이 유용)
+ - Algorithm : K-means 
  - feature : id,reviews_per_month,review_scores_rating,neighbourhood_group_cleansed,property_type,room_type,beds,bed_type,price,cancellation_policy
 
 ## 사용법
