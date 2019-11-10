@@ -29,11 +29,11 @@
 
 ## 사용법
 ### 군집화
- 1. resource/listings.csv 에 리스팅 파일 위치.
+1. resource/listings.csv 에 리스팅 파일 위치.
 2. k(predefined as 12)
 3. Prerequisites : spark 3.0.0, scala 2.12.10 , spark-mllib 3.0.0
 4. sbt assembly
-4. spark-submit --master local --class com.task.RunClustering {jarfile_path}
+5. spark-submit --master local --class com.task.RunClustering {jarfile_path}
 
 
 ### 군집확인
@@ -102,8 +102,12 @@ Silhouette with squared euclidean distance = 0.7659036438521908
 |        11|  791|
 +----------+-----+
 ```
-```
 
+### 군집화 확인
+ - sbt assembly
+ - resources 폴더 내부의 userInput.csv 원하는 파일 사용.
+ - spark-submit --master local --class com.task.UseClustering target/scala-2.12/spark-task-assembly-0.1.jar
+```
 #K= 12 경우 userInput파일을 넣은 결과
 +-----+-----------------+--------------------+----------------------------+-----------------+------------+----+--------+-----+-------------------+------------------------+------------------+--------------+-------------+------------------+----------------+-------------+-------------+----------------------+--------------------+--------------------+--------------------+----------+--------------------+
 |   id|reviews_per_month|review_scores_rating|neighbourhood_group_cleansed|    property_type|   room_type|beds|bed_type|price|cancellation_policy|cancellation_policyIndex|neighbourhoodIndex|room_typeIndex|bed_typeIndex|property_typeIndex|property_typeVec| room_typeVec|  bed_typeVec|cancellation_policyVec|      doubleFeatures|   doubleFeaturesStd|            features|prediction|            distance|
@@ -122,6 +126,8 @@ Silhouette with squared euclidean distance = 0.7659036438521908
 |20300|             0.05|                60.0|                   Manhattan|        Apartment|Private room| 1.0|Real Bed| 50.0|           moderate|                     1.0|               1.0|           1.0|          0.0|               0.0|  (32,[0],[1.0])|(3,[1],[1.0])|(4,[0],[1.0])|         (5,[1],[1.0])|[1.0,50.0,0.05,60.0]|[0.025,0.00400400...|(48,[1,4,8,40,44,...|         4| 0.18842999522092238|
 +-----+-----------------+--------------------+----------------------------+-----------------+------------+----+--------+-----+-------------------+------------------------+------------------+--------------+-------------+------------------+----------------+-------------+-------------+----------------------+--------------------+--------------------+--------------------+----------+--------------------+
 ```
+
+
 
 
 
